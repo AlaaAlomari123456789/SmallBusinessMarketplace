@@ -1,41 +1,25 @@
+
 <?php
 
-class Database {
+$host = "localhost";
+$dbname = "small_business_marketplace";
+$username = "root";
+$password = "";
 
-    private $host = "localhost";
-    private $dbname = "small_business_marketplace";
-    private $username = "root";
-    private $password = "";
+require_once __DIR__ . "/local.php";
 
-    private $connection;
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
 
-    public function __construct() {
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
-        require_once __DIR__ . "/../config/local.php";
-
-        try {
-
-            $this->connection = new PDO(
-                "mysql:host=$this->host;dbname=$this->dbname;charset=utf8mb4",
-                $username,
-                $password
-            );
-
-            $this->connection->setAttribute(
-                PDO::ATTR_ERRMODE,
-                PDO::ERRMODE_EXCEPTION
-            );
-
-        } catch (PDOException $e) {
-
-            die("Database connection failed.");
-
-        }
-    }
-
-    public function getConnection() {
-        return $this->connection;
-    }
+} catch (PDOException $e) {
+    die("Database connection failed.");
 }
 
 ?>
